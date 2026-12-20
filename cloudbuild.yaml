@@ -1,7 +1,0 @@
-# Build the module.
-steps:
-  - id: build
-    name: "gcr.io/cloud-builders/docker"
-    args: ['build', '--tag=gcr.io/usense-apps/hk', '.']
-    env: ["PROJECT_ROOT=hk"]
-images: ['gcr.io/usense-apps/hk']

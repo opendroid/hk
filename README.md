@@ -15,6 +15,16 @@ go mod download # Download all dependencies
 docker build -t hk:v1 .
 ```
 
+
+## Status
+
+hk is no longer deployed. It used to run www.usense.io from the `usense-apps` GCP project, which is being retired; usense.io is moving to ts-platform.
+
+The repository is kept current:
+- **CI** (`.github/workflows/ci.yml`) vets, tests and builds the code and the Docker image on every push and pull request.
+- **Dependabot** (`.github/dependabot.yml`) opens weekly pull requests for Go modules, the Docker base images and the GitHub Actions.
+- **govulncheck** reports known vulnerabilities in dependencies on every run.
+
 Required environment variable:
 ```shell
 USENSE_OAUTH2_CLIENT_ID= "" # OAuth2 client ID from console.google.com 
