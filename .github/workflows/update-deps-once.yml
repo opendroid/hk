@@ -1,0 +1,39 @@
+# One-time job: updates all Go modules, tidies go.mod/go.sum and commits the
+# result to this branch. Removed again in the next commit.
+name: Update dependencies (one time)
+
+on:
+  push:
+    branches: [modernize-build]
+    paths: [.github/workflows/update-deps-once.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27"
+
+      - name: Update and tidy
+        run: |
+          go get -u ./...
+          go mod tidy
+          go build ./...
+          go test ./...
+          git diff --stat
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add go.mod go.sum
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git commit -m "Update Go modules and tidy go.sum"
+          git push
