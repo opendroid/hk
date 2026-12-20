@@ -2,7 +2,7 @@
 # Sample https://cloud.google.com/run/docs/quickstarts/build-and-deploy?_ga=2.91290522.-1679093051.1593441137
 
 # Start from the latest golang base image
-FROM golang:1.27 AS builder
+FROM golang:1.27.5 AS builder
 LABEL maintainer="Open Web <plutoapps@outlook.com>"
 WORKDIR /app
 COPY go.mod go.sum ./
